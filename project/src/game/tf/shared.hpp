@@ -844,6 +844,10 @@ public:
 	}
 };
 
+static_assert(sizeof(CUserCmd) == 0x48);
+static_assert(offsetof(CUserCmd, command_number) == 0x08);
+static_assert(offsetof(CUserCmd, random_seed) == 0x38);
+
 class CVerifiedUserCmd
 {
 public:
@@ -2089,6 +2093,8 @@ enum types_t
 	TYPE_NUMTYPES,
 };
 
+class CKeyValuesGrowableStringTable;
+
 class KeyValues
 {
 public:
@@ -2112,12 +2118,16 @@ public:
 	KeyValues *m_pPeer{};
 	KeyValues *m_pSub{};
 	KeyValues *m_pChain{};
+	CKeyValuesGrowableStringTable *m_pGrowableStringTable{};
 
 public:
 	KeyValues(const char *name)
 	{
-		s::KeyValues_KeyValues.call<void>(this, name);
+		s::KeyValues_Initialize.call<void>(this, name);
 	}
+
+	void *operator new(size_t size);
+	void operator delete(void *mem);
 
 	KeyValues *FindKey(const char *keyName, bool bCreate)
 	{
@@ -2134,6 +2144,8 @@ public:
 		return s::KeyValues_GetName.call<const char *>(this);
 	}
 };
+
+static_assert(sizeof(KeyValues) == 72);
 
 class IMaterialVar
 {

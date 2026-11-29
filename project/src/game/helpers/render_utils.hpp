@@ -21,5 +21,4 @@ namespace render_utils
 	void RenderBox(const Vector &origin, const QAngle &angles, const Vector &mins, const Vector &maxs, Color c, bool bZBuffer, bool bInsideOut = false);
 	void RenderLine(const Vector &v1, const Vector &v2, Color c, bool bZBuffer);
 	void RenderTriangle(const Vector &p1, const Vector &p2, const Vector &p3, Color c, bool bZBuffer);
-	void RenderTriangle(const Vector &p1, const Vector &p2, const Vector &p3, Color c, IMaterial *pMaterial);
 }

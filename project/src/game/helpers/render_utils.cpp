@@ -52,11 +52,6 @@ void render_utils::RenderTriangle(const Vector &p1, const Vector &p2, const Vect
 	s::RenderTriangle.call<void>(p1, p2, p3, c, bZBuffer);
 }
 
-void render_utils::RenderTriangle(const Vector &p1, const Vector &p2, const Vector &p3, Color c, IMaterial *pMaterial)
-{
-	s::RenderTriangle_Material.call<void>(p1, p2, p3, c, pMaterial);
-}
-
 void render_utils::GenerateBoxVertices(const Vector &vOrigin, const QAngle &angles, const Vector &vMins, const Vector &vMaxs, Vector pVerts[8])
 {
 	s::GenerateBoxVertices.call<void>(vOrigin, angles, vMins, vMaxs, pVerts);

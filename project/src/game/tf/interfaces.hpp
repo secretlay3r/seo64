@@ -265,6 +265,8 @@ public:
 	}
 };
 
+static_assert(offsetof(IInput, m_pCommands) == 0x108);
+
 class IInputSystem
 {
 public:
@@ -859,11 +861,11 @@ private:
 public:
 	char m_szLevelBaseName[128]{};
 private:
-	byte gap350[116]{};
+	byte gap350[132]{};
 public:
 	int m_nMaxClients{};
 private:
-	byte gap3C8[34856]{};
+	byte gap3C8[34836]{};
 public:
 	void *m_StringTableContainer{};
 	bool m_bRestrictServerCommands{};
@@ -977,6 +979,20 @@ public:
 	}
 };
 
+class IKeyValuesSystem
+{
+public:
+	void *AllocKeyValuesMemory(int size)
+	{
+		return mem::callVirtual<1, void *, int>(this, size);
+	}
+
+	void FreeKeyValuesMemory(void *mem)
+	{
+		mem::callVirtual<2, void, void *>(this, mem);
+	}
+};
+
 class IMemAlloc
 {
 public:
@@ -1075,7 +1091,7 @@ MAKE_IFACE(IInputSystem, input_system, mem::findInterface("inputsystem.dll", "In
 MAKE_IFACE(IMaterialSystem, mat_sys, mem::findInterface("materialsystem.dll", "VMaterialSystem082")); // fixed
 MAKE_IFACE(IVModelInfo, model_info, mem::findInterface("engine.dll", "VModelInfoClient006"));
 MAKE_IFACE(IVModelRender, model_render, mem::findInterface("engine.dll", "VEngineModel016"));
-MAKE_IFACE(IMoveHelper, move_helper, mem::findBytes("client.dll", "48 8B 05 ? ? ? ? 4C 8D 05 ? ? ? ? 48 8B 51 10").fixRip(3).deref());
+MAKE_IFACE(IMoveHelper, move_helper, mem::findBytes("client.dll", "48 8B 0D ? ? ? ? 48 8B 01 FF 50 ? 0F B7 D7").fixRip(3).deref());
 MAKE_IFACE(CPrediction, pred, mem::findInterface("client.dll", "VClientPrediction001"));
 MAKE_IFACE(IVRenderView, render_view, mem::findInterface("engine.dll", "VEngineRenderView014"));
 MAKE_IFACE(IStudioRender, studio_render, mem::findInterface("studiorender.dll", "VStudioRender025"));
@@ -1084,16 +1100,17 @@ MAKE_IFACE(IClientModeShared, client_mode, mem::findBytes("client.dll", "48 8B 0
 MAKE_IFACE(IPhysics, physics, mem::findInterface("vphysics.dll", "VPhysics031"));
 MAKE_IFACE(IPhysicsCollision, physics_col, mem::findInterface("vphysics.dll", "VPhysicsCollision007"));
 MAKE_IFACE(IVDebugOverlay, debug_overlay, mem::findInterface("engine.dll", "VDebugOverlay003"));
-MAKE_IFACE(CClientState, client_state, mem::findBytes("engine.dll", "48 8D 0D ? ? ? ? 48 8B 5C 24 ? 48 83 C4 ? 5F E9 ? ? ? ? CC CC CC CC CC CC CC CC CC CC CC 48 89 6C 24").fixRip(3));
+MAKE_IFACE(CClientState, client_state, mem::findBytes("engine.dll", "48 8D 0D ? ? ? ? E8 ? ? ? ? F3 0F 5E 05").fixRip(3));
 MAKE_IFACE(IDemoRecorder, demo_recorder, mem::findBytes("engine.dll", "48 8B 0D ? ? ? ? 8D 56").fixRip(3).deref());
 MAKE_IFACE(IDemoPlayer, demo_player, mem::findBytes("engine.dll", "48 8B 0D ? ? ? ? 40 B7").fixRip(3).deref());
-MAKE_IFACE(IViewRenderBeams, beams, mem::findBytes("client.dll", "48 8B 0D ? ? ? ? 48 8B 01 FF 10 48 8B 0D ? ? ? ? 48 8B 01 FF 50 ? 48 8D 8B").fixRip(3).deref());
+MAKE_IFACE(IViewRenderBeams, beams, mem::findBytes("client.dll", "48 8B 0D ? ? ? ? 48 8B D3 48 8B 01 FF 50 ? 0F B7 93").fixRip(3).deref());
 MAKE_IFACE(IGameEventManager2, event_manager, mem::findInterface("engine.dll", "GAMEEVENTSMANAGER002"));
 MAKE_IFACE(IMemAlloc, mem_alloc, mem::findExport("tier0.dll", "g_pMemAlloc").deref());
+MAKE_IFACE(IKeyValuesSystem, key_values_system, MemAddr{ reinterpret_cast<uintptr_t>(mem::findExport("vstdlib.dll", "KeyValuesSystem").call<IKeyValuesSystem *>()) });
 MAKE_IFACE(IPredictableList, predictables, mem::findBytes("client.dll", "48 8B 0D ? ? ? ? 48 8B 01 FF 50 08 33 DB 8B F0 85 C0 7E 37 0F 1F 40 00").fixRip(3).deref());
 MAKE_IFACE(IPredictionSystem, pred_system, mem::findBytes("client.dll", "48 89 05 ? ? ? ? 48 8D 05 ? ? ? ? 48 89 05 ? ? ? ? E9 ? ? ? ? CC CC CC CC CC CC CC CC 48 83 EC 28").fixRip(3));
-MAKE_IFACE(IFileSystem, file_system, mem::findBytes("client.dll", "48 8B 0D ? ? ? ? 4C 8D 05 ? ? ? ? 48 83 C1 ? 48 8D 94 24 ? ? ? ? 45 33 C9").fixRip(3).deref());
+MAKE_IFACE(IFileSystem, file_system, mem::findInterface("filesystem_stdio.dll", "VFileSystem022"));
 MAKE_IFACE(CSteamAPIContext, steam_api_context, mem::findBytes("client.dll", "48 8B 05 ? ? ? ? 48 8B 48 30 48 85 C9 74 06").fixRip(3).deref());
 //MAKE_IFACE_SIG(IViewRenderBeams, RenderBeams, "client.dll", "48 8B 0D ? ? ? ? 48 8B 01 FF 10 48 8B 0D ? ? ? ? 48 8B 01 FF 50 ? 48 8D 8B", 0, 1, true);
-MAKE_IFACE(IDirect3DDevice9, dxdev, mem::findBytes("shaderapidx9.dll", "48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 8B 01 FF 50 ? 48 C7 05").fixRip(3).deref());
+MAKE_IFACE(IDirect3DDevice9, dxdev, mem::findBytes("shaderapidx9.dll", "48 8B 0D ? ? ? ? 48 8B 01 FF 50 ? 8B F8").fixRip(3).deref());
 MAKE_IFACE(IMDLCache, mdl_cache, mem::findInterface("datacache.dll", "MDLCache004"));

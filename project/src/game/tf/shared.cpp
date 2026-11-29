@@ -1,4 +1,14 @@
-#include "shared.hpp"
+#include "interfaces.hpp"
+
+void *KeyValues::operator new(size_t size)
+{
+	return i::key_values_system->AllocKeyValuesMemory(static_cast<int>(size));
+}
+
+void KeyValues::operator delete(void *mem)
+{
+	i::key_values_system->FreeKeyValuesMemory(mem);
+}
 
 void bf_write::StartWriting(void *pData, int nBytes, int iStartBit, int nBits)
 {

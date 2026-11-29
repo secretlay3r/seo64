@@ -38,8 +38,8 @@
 //#define DEBUG_HITBOXES
 
 #ifdef DEBUG_HITBOXES
-MAKE_SIG(server_UTIL_EntityByIndex, mem::findBytes("server.dll", "E8 ? ? ? ? 8B 53 40 45 33 C0").fixRip());
-MAKE_SIG(server_CBaseAnimating_DrawServerHitboxes, mem::findBytes("server.dll", "44 88 44 24 18 53 48"));
+MAKE_SIG(server_UTIL_EntityByIndex, mem::findBytes("server.dll", "48 83 EC ? 8B D1 85 C9 7E ? 48 8B 05"));
+MAKE_SIG(server_CBaseAnimating_DrawServerHitboxes, mem::findBytes("server.dll", "44 88 44 24 ? 53 48 81 EC"));
 #endif
 
 MAKE_HOOK(
@@ -163,7 +163,7 @@ MAKE_HOOK(
 		if (!h) {
 			continue;
 		}
-		
+
 		h->onLevelInitPreEntity(pMapName);
 	}
 }
@@ -205,10 +205,14 @@ MAKE_HOOK(
 }
 
 MAKE_HOOK(
-	CInput_GetUserCmd, s::CInput_GetUserCmd.get(),
+	CInput_GetUserCmd, mem::findVirtual(i::input, 8).get(),
 	CUserCmd *,
 	void *rcx, int sequence_number)
 {
+	if (sequence_number < 0) {
+		return nullptr;
+	}
+
 	return &i::input->m_pCommands[sequence_number % MULTIPLAYER_BACKUP];
 }
 
@@ -235,8 +239,6 @@ MAKE_HOOK(
 	engine_pred->update();
 
 	datamap_mod->initInGame();
-
-	cmd->random_seed = MD5_PseudoRandom(cmd->command_number) & 0x7FFFFFFF;
 
 	input_tick->processStart();
 
@@ -266,7 +268,7 @@ MAKE_HOOK(
 
 	anti_aim->runPreMove(cmd);
 
-	RUN_PREDICTION(cmd, [&]() 
+	RUN_PREDICTION(cmd, [&]()
 	{
 		aim_utils->blockAttack(cmd);
 

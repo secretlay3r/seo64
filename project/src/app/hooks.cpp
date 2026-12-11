@@ -2267,24 +2267,6 @@ MAKE_HOOK(
 	i::engine->FireEvents();
 }
 
-MAKE_HOOK(
-	C_TFBaseRocket_DrawModel,
-	s::C_TFBaseRocket_DrawModel.get(),
-	int,
-	C_TFBaseRocket *rcx, int flags)
-{
-	if (rcx)
-	{
-		float &spawn_time{ rcx->m_flSpawnTime() };
-
-		if (i::global_vars->curtime - spawn_time < 0.2f) {
-			spawn_time = i::global_vars->curtime - 0.2f;
-		}
-	}
-
-	return CALL_ORIGINAL(rcx, flags);
-}
-
 // mfed: assuming this is what normie had in mind
 MAKE_HOOK(
 	C_TFWeaponBase_CalcIsAttackCritical,

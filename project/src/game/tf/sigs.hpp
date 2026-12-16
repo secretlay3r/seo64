@@ -106,7 +106,7 @@ MAKE_SIG(CGameEvent_GetString, mem::findBytes("engine.dll", "48 8B 49 10 E9 ? ? 
 MAKE_SIG(CBaseClient_Connect, mem::findBytes("engine.dll", "E8 ? ? ? ? 8B 4E 14").fixRip());
 MAKE_SIG(CBaseClient_Disconnect, mem::findBytes("engine.dll", "E8 ? ? ? ? 48 8B B4 24 ? ? ? ? 48 81 C4 ? ? ? ? 5F").fixRip());
 MAKE_SIG(CBaseClient_GetClientName, mem::findBytes("engine.dll", "48 8D 41 1C C3"));
-MAKE_SIG(CBaseHudChatLine_InsertAndColorizeText, mem::findBytes("client.dll", "44 89 44 24 ? 55 53 56 57"));
+MAKE_SIG(CBaseHudChatLine_InsertAndColorizeText, mem::findBytes("client.dll", "44 89 44 24 ? 55 53 56 57 41 55 41 56 41 57 48 8B EC 48 83 EC ? 48 8B F1 45 33 F6 48 8B 89 ? ? ? ?"));
 MAKE_SIG(CBaseHudChat_ChatPrintf, mem::findBytes("client.dll", "4C 89 4C 24 ? 48 89 4C 24 ? 55 53"));
 MAKE_SIG(C_PlayerResource_GetPlayerName, mem::findBytes("client.dll", "48 89 5C 24 ? 56 48 83 EC ? 48 63 F2"));
 MAKE_SIG(CAvatarImage_Paint, mem::findBytes("client.dll", "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 30 80 79 29 00"));
@@ -200,7 +200,7 @@ MAKE_SIG(C_BaseEntity_ShutdownPredictable, mem::findBytes("client.dll", "40 53 4
 MAKE_SIG(CNetChan_ProcessPacket, mem::findBytes("engine.dll", "44 88 44 24 18 48 89 54 24 10 53"));
 MAKE_SIG(C_TEFireBullets_PostDataUpdate, mem::findBytes("client.dll", "48 83 EC 58 85"));
 MAKE_SIG(C_BaseEntity_GetPredictedFrame, mem::findBytes("client.dll", "48 83 B9 48 07 00 00 00 44")); // fixed
-MAKE_SIG(CEconItemSchema_GetAttributeDefinition, mem::findBytes("client.dll", "85 D2 78 ? 3B 91 E8 02 00 00 7D ? 48 8B 81 D8 02 00 00 8B D2 48 8B 04 D0 C3 33 C0 C3"));
+MAKE_SIG(CEconItemSchema_GetAttributeDefinition, mem::findBytes("client.dll", "85 D2 78 ? 3B 91 18 03 00 00 7D ? 48 8B 81 08 03 00 00 8B D2 48 8B 04 D0 C3 33 C0 C3"));
 MAKE_SIG(CAttributeList_SetRuntimeAttributeValue, mem::findBytes("client.dll", "48 89 5C 24 10 55 56 57 48 8B EC 48 83 EC 50 44")); // fixed
 MAKE_SIG(C_TFWeaponBaseGun_FireProjectile, mem::findBytes("client.dll", "48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B FA 48 89 9C 24"));
 MAKE_SIG(CBaseCombatWeapon_WeaponSound, mem::findBytes("client.dll", "48 8B C4 48 89 70 18 48 89 78 20 55 48 8D 68 C8"));
@@ -216,7 +216,7 @@ MAKE_SIG(GTFPartyClient, mem::findBytes("client.dll", "48 8B 05 ? ? ? ? C3 CC CC
 MAKE_SIG(CTFPartyClient_BInQueueForMatchGroup, mem::findBytes("client.dll", "48 89 5C 24 ? 57 48 83 EC ? 48 8B F9 8B DA 8B CA E8 ? ? ? ? 84 C0"));
 MAKE_SIG(CTFPartyClient_LoadSavedCasualCriteria, mem::findBytes("client.dll", "48 83 79 ? ? C6 81 ? ? ? ? ? 74 ? 80 79 ? ? 74 ? C6 81 ? ? ? ? ? 48 8B 15 ? ? ? ? 48 81 C1 ? ? ? ?"));
 MAKE_SIG(CMatchInviteNotification_AcceptMatch, mem::findBytes("client.dll", "40 56 48 83 EC ? 8B 81 ? ? ? ? 48 8B F1 85 C0 74"));
-MAKE_SIG(CTFPlayerSharedUtils_GetEconItemViewByLoadoutSlot, mem::findBytes("client.dll", "48 89 6C 24 ? 56 41 54 41 55 41 56 41 57 48 83 EC 30"));
+MAKE_SIG(CTFPlayerSharedUtils_GetEconItemViewByLoadoutSlot, mem::findBytes("client.dll", "48 89 6C 24 ? 56 41 54 41 55 41 56 41 57 48 83 EC ? 44 8B A9 ? ? ? ? 48 8D B1 ? ? ? ? 48 89 5C 24 ? 4D 8B F8"));
 MAKE_SIG(C_EconItemView_GetItemName, mem::findBytes("client.dll", "40 53 48 83 EC ? 48 8B D9 C6 81 ? ? ? ? ? E8 ? ? ? ? 48 8B 8B"));
 MAKE_SIG(CHudCrosshair_GetDrawPosition, mem::findBytes("client.dll", "48 8B C4 55 53 56 41 54 41 55"));
 MAKE_SIG(CreateTFPlayerAnimState, mem::findBytes("client.dll", "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 1D ?? ?? ?? ?? 48 8B F1 48 8B CB"));

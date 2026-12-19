@@ -1,0 +1,45 @@
+name: Nightly
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build release DLL
+        run: msbuild solution.sln /m /p:Configuration=release /p:Platform=x64
+
+      - name: Publish nightly release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          git tag --force nightly $env:GITHUB_SHA
+          git push --force origin refs/tags/nightly
+
+          $notes = "Automatically built from $env:GITHUB_REF_NAME.`n`nCommit: $env:GITHUB_SHA`nBuild: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          gh release view nightly *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release edit nightly --title 'seo64 Nightly' --notes $notes --prerelease --latest=false
+          } else {
+            gh release create nightly --title 'seo64 Nightly' --notes $notes --prerelease --latest=false
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Could not publish the nightly release.' }
+
+          gh release upload nightly output/bin/release/seo64.dll --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Could not upload seo64.dll.' }
